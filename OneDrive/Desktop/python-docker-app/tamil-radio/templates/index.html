@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamil Radio and Songs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@500;700;800&family=Mukta+Malar:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1><span class="ta">தமிழ் வானொலி</span> <span class="en">Tamil Radio and Songs</span></h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-radio" aria-selected="true" data-view="radio">Radio</button>
+      <button role="tab" id="tab-songs" aria-selected="false" data-view="songs">Songs</button>
+      <button role="tab" id="tab-fav" aria-selected="false" data-view="fav">Favourites</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-radio">
+      <div class="dial" aria-hidden="true"><div class="needle" id="needle"></div><div class="ticks" id="ticks"></div></div>
+      <div class="toolbar">
+        <input id="radio-filter" type="search" placeholder="Filter stations by name or city" aria-label="Filter stations">
+      </div>
+      <p class="status" id="radio-status">Loading stations…</p>
+      <ul class="list" id="radio-list"></ul>
+    </section>
+
+    <section id="view-songs" hidden>
+      <form class="toolbar" id="song-form">
+        <input id="song-q" type="search" placeholder="Search a song, singer or film (e.g. Ilaiyaraaja, A. R. Rahman)" aria-label="Search songs">
+        <button type="submit">Search songs</button>
+      </form>
+      <p class="note">Online results play official 30-second previews. Add your own full songs to <code>static/music</code> and they appear under My library.</p>
+      <h2>My library</h2>
+      <ul class="list" id="library-list"></ul>
+      <h2>Search results</h2>
+      <p class="status" id="song-status"></p>
+      <ul class="list songs" id="song-list"></ul>
+    </section>
+
+    <section id="view-fav" hidden>
+      <p class="status" id="fav-status"></p>
+      <ul class="list" id="fav-list"></ul>
+    </section>
+  </main>
+
+  <footer class="player" aria-label="Player">
+    <img id="p-art" alt="" hidden>
+    <div class="meta">
+      <strong id="p-title">Pick a station or song</strong>
+      <span id="p-sub">Nothing playing</span>
+    </div>
+    <div class="controls">
+      <button id="p-prev" aria-label="Previous song" disabled>⏮</button>
+      <button id="p-toggle" aria-label="Play or pause" disabled>▶</button>
+      <button id="p-next" aria-label="Next song" disabled>⏭</button>
+    </div>
+    <div class="seek"><input id="p-seek" type="range" min="0" max="100" value="0" aria-label="Seek" disabled></div>
+    <label class="vol">Volume <input id="p-vol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
