@@ -122,7 +122,7 @@ def songs():
         )
         r.raise_for_status()
     except requests.RequestException:
-        return jsonify({"error": "Song search is not available right now. Try again."}), 502
+        return jsonify({"error": "Song search is not available right now. Please check after sometime."}), 502
     results = [
         {
             "id": t["trackId"],
