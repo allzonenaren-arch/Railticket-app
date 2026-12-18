@@ -28,7 +28,7 @@ LAYOUT = """<!doctype html><html lang="en"><head><meta charset="utf-8">
     h1{font:700 clamp(2rem,6vw,3.5rem) Fraunces,serif;margin:0}
     main{max-width:640px;margin:16px auto 140px;padding:0 16px}
     .card{background:#fffdf8;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 12px 30px #0004}
-    label{display:block;font-weight:600;margin-top:12px}
+    label{display:block;font-weight:700;margin-top:12px}
     input,select{width:100%;padding:11px;margin-top:4px;border:1px solid #bbb;border-radius:8px;font:inherit}
     button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:#c8102e;color:#fff;font:600 1.05rem Outfit;cursor:pointer}
     button:hover{background:#9d0c24}
